@@ -1,0 +1,1426 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>loooooa ai | All-in-One AI Content Creation Studio</title>
+    <meta name="description" content="Create articles, artwork, live code sandboxes, voiceovers, translations, and 4-scene video storyboards directly in your browser with loooooa ai.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#06b6d4',
+                            indigo: '#6366f1',
+                            purple: '#a855f7',
+                            pink: '#ec4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030712;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #030712; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+        /* Ambient Hero Mesh */
+        .hero-mesh {
+            background-color: #030712;
+            background-image:
+                radial-gradient(at 15% 10%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+                radial-gradient(at 85% 15%, rgba(6, 182, 212, 0.16) 0px, transparent 50%),
+                radial-gradient(at 50% 85%, rgba(168, 85, 247, 0.12) 0px, transparent 55%);
+        }
+
+        /* Subtle Grid Pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Gradient Border Glow */
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.45), rgba(99, 102, 241, 0.35), rgba(236, 72, 153, 0.4));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Prose Markdown Styling */
+        .prose-studio h1, .prose-studio h2, .prose-studio h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 1.15em;
+            margin-bottom: 0.45em;
+        }
+        .prose-studio h1 { font-size: 1.5rem; }
+        .prose-studio h2 { font-size: 1.25rem; }
+        .prose-studio h3 { font-size: 1.08rem; }
+        .prose-studio p { margin-bottom: 0.85em; line-height: 1.75; color: #cbd5e1; }
+        .prose-studio ul, .prose-studio ol { margin-left: 1.35rem; margin-bottom: 0.9em; color: #cbd5e1; }
+        .prose-studio ul { list-style-type: disc; }
+        .prose-studio ol { list-style-type: decimal; }
+        .prose-studio li { margin-bottom: 0.35em; }
+        .prose-studio strong { color: #f8fafc; font-weight: 600; }
+        .prose-studio blockquote {
+            border-left: 3px solid #06b6d4;
+            padding-left: 1rem;
+            color: #94a3b8;
+            font-style: italic;
+            margin: 1em 0;
+        }
+        .prose-studio code {
+            background: #0f172a;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.375rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            color: #38bdf8;
+        }
+
+        /* Audio Waveform Animation */
+        @keyframes waveBounce {
+            0%, 100% { height: 18%; }
+            50% { height: 95%; }
+        }
+        .wave-bar {
+            width: 4px;
+            height: 20%;
+            border-radius: 999px;
+            background: linear-gradient(to top, #ec4899, #8b5cf6, #06b6d4);
+            transition: height 0.2s ease;
+        }
+        .wave-active .wave-bar {
+            animation: waveBounce 0.85s ease-in-out infinite;
+        }
+        .wave-active .wave-bar:nth-child(2n) { animation-delay: 0.15s; animation-duration: 0.7s; }
+        .wave-active .wave-bar:nth-child(3n) { animation-delay: 0.3s; animation-duration: 0.95s; }
+        .wave-active .wave-bar:nth-child(4n) { animation-delay: 0.45s; animation-duration: 0.65s; }
+        .wave-active .wave-bar:nth-child(5n) { animation-delay: 0.2s; animation-duration: 1.05s; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. EXECUTIVE-GRADE STICKY HEADER                                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 w-full backdrop-blur-xl bg-slate-950/80 border-b border-white/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+
+            <!-- Brand Identity: Custom Geometric SVG + Gradient Wordmark + Badge -->
+            <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-3 group shrink-0">
+                <div class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-pink-500 p-[1.5px] shadow-lg shadow-indigo-500/25 group-hover:shadow-cyan-500/40 transition-shadow">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                        <!-- Custom Geometric Infinity-Prism SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="loooooaGrad" x1="2" y1="4" x2="30" y2="28" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#22d3ee"/>
+                                    <stop offset="50%" stop-color="#818cf8"/>
+                                    <stop offset="100%" stop-color="#f472b6"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M9.5 21C6.46243 21 4 18.7614 4 16C4 13.2386 6.46243 11 9.5 11C13.5 11 18.5 21 22.5 21C25.5376 21 28 18.7614 28 16C28 13.2386 25.5376 11 22.5 11C18.5 11 13.5 21 9.5 21Z" stroke="url(#loooooaGrad)" stroke-width="2.6" stroke-linecap="round"/>
+                            <circle cx="16" cy="16" r="2.2" fill="#22d3ee"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                        loooooa <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-400">ai</span>
+                    </span>
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                        Studio v2.6
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Center Navigation -->
+            <nav class="hidden lg:flex items-center gap-1.5">
+                <!-- Mega-Menu Dropdown Trigger: All Studios -->
+                <div class="relative" id="mega-menu-wrapper">
+                    <button id="mega-menu-btn" onclick="toggleMegaMenu(event)" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-layer-group text-cyan-400 text-xs"></i>
+                        <span>All Studios</span>
+                        <i id="mega-menu-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform duration-200"></i>
+                    </button>
+
+                    <!-- Mega-Menu Panel -->
+                    <div id="mega-menu-panel" class="hidden absolute left-0 mt-3 w-[560px] rounded-2xl bg-slate-950/95 backdrop-blur-2xl border border-white/15 shadow-2xl shadow-black/80 p-4 z-50">
+                        <div class="flex items-center justify-between px-2 pb-2.5 mb-2.5 border-b border-white/10">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">6 Integrated AI Creation Engines</span>
+                            <span class="text-[11px] text-cyan-400 font-mono">100% Browser-Ready</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="selectStudioAndCloseMenu('writer')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] text-left transition-colors group">
+                                <div class="w-9 h-9 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white group-hover:text-cyan-300">AI Writer & Copy</div>
+                                    <p class="text-xs text-slate-400 leading-snug">Blogs, threads, ads & scripts</p>
+                                </div>
+                            </button>
+
+                            <button onclick="selectStudioAndCloseMenu('image')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] text-left transition-colors group">
+                                <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-palette"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white group-hover:text-purple-300">Image & Art Studio</div>
+                                    <p class="text-xs text-slate-400 leading-snug">HD art, 3D renders & PNG export</p>
+                                </div>
+                            </button>
+
+                            <button onclick="selectStudioAndCloseMenu('code')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] text-left transition-colors group">
+                                <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white group-hover:text-emerald-300">Code & Live Sandbox</div>
+                                    <p class="text-xs text-slate-400 leading-snug">Apps, Python, SQL & live preview</p>
+                                </div>
+                            </button>
+
+                            <button onclick="selectStudioAndCloseMenu('voice')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] text-left transition-colors group">
+                                <div class="w-9 h-9 rounded-lg bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-microphone-lines"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white group-hover:text-pink-300">Voice & TTS Studio</div>
+                                    <p class="text-xs text-slate-400 leading-snug">Natural speech & audio waveform</p>
+                                </div>
+                            </button>
+
+                            <button onclick="selectStudioAndCloseMenu('editor')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] text-left transition-colors group">
+                                <div class="w-9 h-9 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-language"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white group-hover:text-amber-300">Smart Editor</div>
+                                    <p class="text-xs text-slate-400 leading-snug">Summarize, 10-lang translate, polish</p>
+                                </div>
+                            </button>
+
+                            <button onclick="selectStudioAndCloseMenu('video')" class="flex items-start gap-3 p-3 rounded-xl hover:bg-white/[0.06] text-left transition-colors group">
+                                <div class="w-9 h-9 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0 group-hover:scale-105 transition-transform">
+                                    <i class="fa-solid fa-clapperboard"></i>
+                                </div>
+                                <div>
+                                    <div class="text-sm font-semibold text-white group-hover:text-sky-300">Video Storyboarder</div>
+                                    <p class="text-xs text-slate-400 leading-snug">4-scene scripts, visuals & captions</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#templates-bar" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">
+                    Templates
+                </a>
+
+                <button onclick="openHistoryDrawer()" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] flex items-center gap-2 transition-colors">
+                    <span>History</span>
+                    <span id="header-history-badge" class="px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">0</span>
+                </button>
+
+                <button onclick="openApiModal()" class="px-3.5 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">
+                    API Mode
+                </button>
+            </nav>
+
+            <!-- Right Actions: Status Pill + Glowing CTA + Mobile Menu Button -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Interactive API Mode Status Pill -->
+                <button onclick="openApiModal()" id="header-status-pill" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-xs font-medium text-emerald-300 transition-all cursor-pointer" title="Click to configure Free Mode or BYOK API Keys">
+                    <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="header-status-text">Free Mode Active</span>
+                </button>
+
+                <!-- Glowing Primary CTA -->
+                <button onclick="startNewCreation()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:via-indigo-400 hover:to-purple-500 shadow-lg shadow-indigo-500/30 hover:shadow-cyan-500/40 flex items-center gap-2 transition-all active:scale-95">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                    <span>New Creation</span>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button onclick="toggleMobileDrawer()" aria-label="Open Navigation Menu" class="lg:hidden w-10 h-10 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-slate-200">
+                    <i class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll Progress Bar at Bottom Edge -->
+        <div class="w-full h-[2px] bg-transparent overflow-hidden">
+            <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-indigo-500 to-pink-500 transition-[width] duration-75"></div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer-overlay" onclick="toggleMobileDrawer()" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm hidden lg:hidden"></div>
+    <aside id="mobile-drawer" class="fixed top-0 right-0 z-[65] h-full w-80 max-w-[85vw] bg-slate-950 border-l border-white/10 p-5 flex flex-col justify-between transform translate-x-full transition-transform duration-300 lg:hidden overflow-y-auto">
+        <div class="space-y-5">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <span class="font-display font-bold text-lg text-white">loooooa <span class="text-cyan-400">ai</span> Menu</span>
+                <button onclick="toggleMobileDrawer()" class="w-9 h-9 rounded-lg bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Status Pill -->
+            <button onclick="toggleMobileDrawer(); openApiModal();" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-xs">
+                <span class="flex items-center gap-2 text-emerald-300 font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="mobile-status-text">Free Mode Active</span>
+                </span>
+                <span class="text-cyan-400 font-semibold">Switch <i class="fa-solid fa-chevron-right text-[10px]"></i></span>
+            </button>
+
+            <div class="space-y-1">
+                <div class="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">AI Studios</div>
+                <button onclick="mobileSelectStudio('writer')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]"><i class="fa-solid fa-pen-nib w-5 text-cyan-400"></i>AI Writer & Copy</button>
+                <button onclick="mobileSelectStudio('image')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]"><i class="fa-solid fa-palette w-5 text-purple-400"></i>Image & Art Studio</button>
+                <button onclick="mobileSelectStudio('code')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]"><i class="fa-solid fa-code w-5 text-emerald-400"></i>Code & Live Sandbox</button>
+                <button onclick="mobileSelectStudio('voice')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]"><i class="fa-solid fa-microphone-lines w-5 text-pink-400"></i>Voice & TTS Studio</button>
+                <button onclick="mobileSelectStudio('editor')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]"><i class="fa-solid fa-language w-5 text-amber-400"></i>Smart Editor</button>
+                <button onclick="mobileSelectStudio('video')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/[0.06]"><i class="fa-solid fa-clapperboard w-5 text-sky-400"></i>Video Storyboarder</button>
+            </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 space-y-2.5">
+            <button onclick="toggleMobileDrawer(); openHistoryDrawer();" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-white/10 text-sm font-medium text-white flex items-center justify-between">
+                <span><i class="fa-solid fa-clock-rotate-left text-cyan-400 mr-2"></i>Saved History</span>
+                <span id="mobile-history-badge" class="px-2 py-0.5 text-xs rounded-full bg-cyan-500/20 text-cyan-300">0</span>
+            </button>
+            <button onclick="toggleMobileDrawer(); openApiModal();" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-indigo-500/30 text-sm font-semibold text-white">
+                <i class="fa-solid fa-key text-cyan-400 mr-2"></i>Configure BYOK API
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HIGH-IMPACT HERO & 1-CLICK QUICK-START BAR                         -->
+    <!-- ===================================================================== -->
+    <section id="top" class="relative hero-mesh bg-grid-pattern border-b border-white/10 pt-12 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Top Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-slate-300 mb-6 shadow-inner">
+                <span class="flex h-2 w-2 rounded-full bg-cyan-400"></span>
+                <span>Zero-Setup Client-Side Studio • No Account Required</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.12] mb-5">
+                Create Everything with AI.<br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-400">
+                    One Studio, Zero Limits.
+                </span>
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
+                Write high-converting copy, generate HD artwork, build live-preview web apps, synthesize natural voiceovers, translate languages, and storyboard viral videos—all in one unified workspace.
+            </p>
+
+            <!-- 1-Click Prompt Starter Chips -->
+            <div id="templates-bar" class="max-w-4xl mx-auto">
+                <div class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 mb-3">
+                    Instant 1-Click Workflow Starters
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="quickLaunchWorkflow('writer', { format: 'Blog Post', tone: 'Persuasive', prompt: 'The Future of Browser-Based AI Tools in 2026: Why Local-First Privacy Wins' })" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-cyan-500/40 text-xs sm:text-sm text-slate-200 flex items-center gap-2 transition-all shadow-sm hover:-translate-y-0.5">
+                        <i class="fa-solid fa-pen-nib text-cyan-400"></i>
+                        <span>Write SEO Blog Post</span>
+                    </button>
+
+                    <button onclick="quickLaunchWorkflow('image', { style: 'Cyberpunk Neon', ratio: '16:9', prompt: 'Futuristic floating glass architecture over a bioluminescent ocean at twilight, ultra detailed 8k' })" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-purple-500/40 text-xs sm:text-sm text-slate-200 flex items-center gap-2 transition-all shadow-sm hover:-translate-y-0.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
+                        <span>Generate Cyberpunk Art</span>
+                    </button>
+
+                    <button onclick="quickLaunchWorkflow('code', { lang: 'HTML/CSS/JS Web App', prompt: 'Build a sleek interactive glassmorphism Pomodoro focus timer with start, pause, reset and session counter' })" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-emerald-500/40 text-xs sm:text-sm text-slate-200 flex items-center gap-2 transition-all shadow-sm hover:-translate-y-0.5">
+                        <i class="fa-solid fa-code text-emerald-400"></i>
+                        <span>Build Live Timer App</span>
+                    </button>
+
+                    <button onclick="quickLaunchWorkflow('voice', { script: 'Welcome to loooooa ai! Turn your boldest ideas into articles, artwork, live code, and cinematic video storyboards in seconds.' })" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-pink-500/40 text-xs sm:text-sm text-slate-200 flex items-center gap-2 transition-all shadow-sm hover:-translate-y-0.5">
+                        <i class="fa-solid fa-volume-high text-pink-400"></i>
+                        <span>Synthesize Studio Intro</span>
+                    </button>
+
+                    <button onclick="quickLaunchWorkflow('video', { duration: '30s Reel', topic: '3 Mind-Blowing AI Productivity Hacks You Can Use Today' })" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 hover:border-sky-500/40 text-xs sm:text-sm text-slate-200 flex items-center gap-2 transition-all shadow-sm hover:-translate-y-0.5">
+                        <i class="fa-solid fa-clapperboard text-sky-400"></i>
+                        <span>Storyboard Viral Reel</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INTERACTIVE STUDIO WORKSPACE (6 AI ENGINES)                        -->
+    <!-- ===================================================================== -->
+    <main id="studio-workspace" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+        <!-- Studio Switcher Tabs Bar -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-7">
+            <button onclick="switchStudio('writer')" id="tab-writer" class="studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-all bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-white border border-cyan-500/40 shadow-lg shadow-cyan-500/10">
+                <i class="fa-solid fa-pen-nib text-cyan-400"></i>
+                <span>AI Writer & Copy</span>
+            </button>
+
+            <button onclick="switchStudio('image')" id="tab-image" class="studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition-all bg-slate-900/70 text-slate-400 hover:text-white border border-white/10">
+                <i class="fa-solid fa-palette text-purple-400"></i>
+                <span>Image & Art Studio</span>
+            </button>
+
+            <button onclick="switchStudio('code')" id="tab-code" class="studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition-all bg-slate-900/70 text-slate-400 hover:text-white border border-white/10">
+                <i class="fa-solid fa-code text-emerald-400"></i>
+                <span>Code & Live Sandbox</span>
+            </button>
+
+            <button onclick="switchStudio('voice')" id="tab-voice" class="studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition-all bg-slate-900/70 text-slate-400 hover:text-white border border-white/10">
+                <i class="fa-solid fa-microphone-lines text-pink-400"></i>
+                <span>Voice & TTS Studio</span>
+            </button>
+
+            <button onclick="switchStudio('editor')" id="tab-editor" class="studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition-all bg-slate-900/70 text-slate-400 hover:text-white border border-white/10">
+                <i class="fa-solid fa-language text-amber-400"></i>
+                <span>Smart Editor</span>
+            </button>
+
+            <button onclick="switchStudio('video')" id="tab-video" class="studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition-all bg-slate-900/70 text-slate-400 hover:text-white border border-white/10">
+                <i class="fa-solid fa-clapperboard text-sky-400"></i>
+                <span>Video Storyboarder</span>
+            </button>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- STUDIO 1: AI WRITER & COPYWRITER                                -->
+        <!-- =============================================================== -->
+        <section id="panel-writer" class="studio-panel space-y-6">
+            <div class="glass-card glow-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400">Studio 01 • Content Engine</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">AI Writer & Copywriter</h2>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
+                        Supports Markdown, SEO & Multi-Format
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Content Format</label>
+                        <select id="writer-format" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-400">
+                            <option value="Blog Post">SEO Blog Post</option>
+                            <option value="Viral Thread">Viral Social Thread (X / LinkedIn)</option>
+                            <option value="Cold Email">High-Reply Cold Email</option>
+                            <option value="Ad Copy">Conversion Ad Copy (Meta / Google)</option>
+                            <option value="Product Description">E-Commerce Product Description</option>
+                            <option value="YouTube Script">Engaging YouTube Video Script</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Voice & Tone</label>
+                        <select id="writer-tone" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-400">
+                            <option value="Professional">Professional & Authoritative</option>
+                            <option value="Witty">Witty & Conversational</option>
+                            <option value="Persuasive">Persuasive & Direct-Response</option>
+                            <option value="Storyteller">Narrative Storyteller</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Length</label>
+                        <select id="writer-length" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-400">
+                            <option value="Short (~120 words)">Short (~120 words)</option>
+                            <option value="Medium (~300 words)" selected>Medium (~300 words)</option>
+                            <option value="Comprehensive (~650 words)">Comprehensive (~650 words)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Topic, Product, or Creative Brief</label>
+                    <textarea id="writer-prompt" rows="3" placeholder="e.g., Launch announcement for a minimalist solar-powered smart desk lamp with circadian lighting..." class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-400 resize-none"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-slate-400">
+                        <i class="fa-solid fa-bolt text-cyan-400 mr-1"></i> Streaming-style output with instant `.md` export
+                    </div>
+                    <button id="btn-run-writer" onclick="runWriterStudio()" class="px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Generate Copy</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Writer Output Panel -->
+            <div id="writer-result-card" class="hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400">Generated Output</span>
+                        <span id="writer-stats" class="text-xs font-mono text-slate-400 bg-slate-900 px-2.5 py-1 rounded-md border border-white/10">0 words • 0 chars</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="saveCurrentWriterToHistory()" class="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-xs font-medium text-indigo-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bookmark"></i> Save
+                        </button>
+                        <button onclick="copyFromHidden('writer-raw-text')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                        <button onclick="downloadFromHidden('writer-raw-text', 'loooooa-ai-article.md')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> .MD
+                        </button>
+                    </div>
+                </div>
+                <div id="writer-rendered-output" class="prose-studio text-sm sm:text-base"></div>
+                <textarea id="writer-raw-text" class="hidden"></textarea>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDIO 2: AI IMAGE & ART STUDIO                                 -->
+        <!-- =============================================================== -->
+        <section id="panel-image" class="studio-panel hidden space-y-6">
+            <div class="glass-card glow-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-purple-400">Studio 02 • Visual Synthesis</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">AI Image & Art Studio</h2>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
+                        Hybrid Neural + Procedural Canvas Fallback
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Visual Prompt</label>
+                        <textarea id="image-prompt" rows="3" placeholder="e.g., A serene futuristic glass conservatory on Mars with glowing bioluminescent flora, golden sunset..." class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-purple-400 resize-none"></textarea>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Negative / Exclude Tags (Optional)</label>
+                            <input type="text" id="image-negative" placeholder="e.g., blurry, watermark, low contrast, distorted text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-purple-400">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Style Preset</label>
+                                <select id="image-style" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-purple-400">
+                                    <option value="Photorealistic">Photorealistic</option>
+                                    <option value="Cyberpunk Neon">Cyberpunk Neon</option>
+                                    <option value="Anime Studio">Anime Studio</option>
+                                    <option value="3D Octane Render">3D Octane Render</option>
+                                    <option value="Oil Painting">Oil Painting</option>
+                                    <option value="Minimal Vector">Minimal Vector</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Aspect Ratio</label>
+                                <select id="image-ratio" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-purple-400">
+                                    <option value="1:1">1:1 Square (1024×1024)</option>
+                                    <option value="16:9">16:9 Cinema (1280×720)</option>
+                                    <option value="9:16">9:16 Vertical (720×1280)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="btn-run-image" onclick="runImageStudio()" class="px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-pink-500 shadow-lg shadow-purple-500/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-palette"></i>
+                        <span>Render Artwork</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Output Card -->
+            <div id="image-result-card" class="hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+                    <span class="text-xs font-mono font-semibold uppercase tracking-wider text-purple-400">Rendered Visual</span>
+                    <button onclick="downloadStudioImage()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-xs font-semibold text-white flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-download"></i> Download High-Res PNG
+                    </button>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden bg-slate-950 border border-white/10 flex items-center justify-center min-h-[340px] p-2">
+                    <div id="image-spinner" class="hidden flex-col items-center gap-3 py-16 text-slate-300">
+                        <i class="fa-solid fa-circle-notch fa-spin text-3xl text-purple-400"></i>
+                        <span class="text-sm font-medium">Synthesizing artwork...</span>
+                    </div>
+                    <img id="studio-image-output" crossorigin="anonymous" alt="AI Artwork" class="max-h-[560px] w-auto object-contain rounded-xl hidden shadow-2xl">
+                </div>
+                <p id="image-meta-caption" class="text-xs text-slate-400 mt-3 font-mono"></p>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDIO 3: CODE & LIVE PREVIEW LAB                               -->
+        <!-- =============================================================== -->
+        <section id="panel-code" class="studio-panel hidden space-y-6">
+            <div class="glass-card glow-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-emerald-400">Studio 03 • Developer Sandbox</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">Code & Live Preview Lab</h2>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
+                        Includes Interactive Sandboxed Iframe
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Language / Stack</label>
+                        <select id="code-language" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400">
+                            <option value="HTML/CSS/JS Web App">HTML/CSS/JS Web App (Live Preview)</option>
+                            <option value="Tailwind UI">Tailwind UI Component (Live Preview)</option>
+                            <option value="Python">Python 3 Script</option>
+                            <option value="React Component">React Component (JSX)</option>
+                            <option value="SQL Query">SQL Query & Schema</option>
+                            <option value="Bash Script">Bash Automation Script</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Starter Blueprints</label>
+                        <select onchange="if(this.value){ document.getElementById('code-prompt').value = this.value; }" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 text-sm focus:outline-none focus:border-emerald-400">
+                            <option value="">Load an example blueprint...</option>
+                            <option value="Build a sleek interactive glassmorphism Pomodoro focus timer with start, pause, reset and session counter">Interactive Pomodoro Timer App</option>
+                            <option value="Create a modern pricing comparison card grid with monthly/annual toggle switch in Tailwind CSS">SaaS Pricing Toggle Cards</option>
+                            <option value="Write a clean Python script using asyncio and aiohttp to fetch multiple URLs concurrently with retry logic">Async Python URL Fetcher</option>
+                            <option value="Write a PostgreSQL query calculating 7-day rolling active users and retention percentage">Rolling Retention SQL Query</option>
+                            <option value="Write a safe Bash script to back up a directory with timestamped tar.gz archives and prune files older than 14 days">Bash Backup & Prune Script</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Describe Your Application or Script</label>
+                    <textarea id="code-prompt" rows="3" placeholder="e.g., Create a responsive ROI calculator widget with interactive sliders and instant chart bars..." class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-emerald-400 resize-none"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="btn-run-code" onclick="runCodeStudio()" class="px-6 py-3 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:from-emerald-300 hover:to-cyan-300 shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>Generate Code</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Code Output & Live Sandbox Card -->
+            <div id="code-result-card" class="hidden glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+                    <div class="flex items-center gap-2">
+                        <button id="btn-code-tab-source" onclick="switchCodeView('source')" class="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-code"></i> Source Code
+                        </button>
+                        <button id="btn-code-tab-preview" onclick="switchCodeView('preview')" class="hidden px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-play text-cyan-400"></i> Live Preview
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyFromHidden('code-raw-text')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                        <button onclick="downloadCodeArtifact()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Highlighted Code View -->
+                <div id="code-source-view">
+                    <pre class="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-white/10 overflow-x-auto text-xs sm:text-sm font-mono leading-relaxed"><code id="code-highlighted-output" class="text-slate-200"></code></pre>
+                </div>
+
+                <!-- Live Sandbox Iframe View -->
+                <div id="code-preview-view" class="hidden">
+                    <iframe id="code-sandbox-iframe" sandbox="allow-scripts" class="w-full h-[420px] rounded-2xl bg-white border border-white/15"></iframe>
+                </div>
+
+                <textarea id="code-raw-text" class="hidden"></textarea>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDIO 4: VOICE & TTS STUDIO                                    -->
+        <!-- =============================================================== -->
+        <section id="panel-voice" class="studio-panel hidden space-y-6">
+            <div class="glass-card glow-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-pink-400">Studio 04 • Neural Speech</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">Voice & Text-to-Speech Studio</h2>
+                    </div>
+                    <button id="btn-voice-ai-write" onclick="generateVoiceScriptWithAI()" class="px-4 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/30 text-xs font-semibold text-pink-300 flex items-center gap-2 self-start sm:self-auto transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>AI Script Assistant</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">System Voice Profile</label>
+                        <select id="voice-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-pink-400">
+                            <option value="">Detecting voices...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Speaking Speed: <span id="voice-rate-display" class="text-pink-400 font-mono">1.0x</span></label>
+                        <input type="range" id="voice-rate" min="0.5" max="2.0" step="0.1" value="1.0" oninput="document.getElementById('voice-rate-display').textContent = parseFloat(this.value).toFixed(1) + 'x'" class="w-full accent-pink-500 mt-2.5 cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Vocal Pitch: <span id="voice-pitch-display" class="text-pink-400 font-mono">1.0</span></label>
+                        <input type="range" id="voice-pitch" min="0.5" max="1.8" step="0.1" value="1.0" oninput="document.getElementById('voice-pitch-display').textContent = parseFloat(this.value).toFixed(1)" class="w-full accent-pink-500 mt-2.5 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Voiceover Script</label>
+                    <textarea id="voice-script-input" rows="4" placeholder="Enter narration text or click AI Script Assistant above..." class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-pink-400 resize-none">Welcome to loooooa ai! Turn your boldest ideas into articles, artwork, live code, and cinematic video storyboards in seconds.</textarea>
+                </div>
+
+                <!-- Real-Time Audio Waveform Visualizer -->
+                <div class="mb-6 p-4 rounded-2xl bg-slate-950/90 border border-white/10 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-2.5 text-xs font-mono text-slate-400 shrink-0">
+                        <span id="voice-live-dot" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                        <span id="voice-status-label">STANDBY</span>
+                    </div>
+                    <div id="voice-waveform" class="flex-1 h-10 flex items-center justify-center gap-1.5">
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="playVoiceStudio()" class="px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 shadow-lg shadow-pink-500/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Play Voiceover</span>
+                    </button>
+                    <button onclick="togglePauseVoiceStudio()" class="px-4 py-3 rounded-xl font-medium text-sm text-slate-200 bg-slate-900 hover:bg-slate-800 border border-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-pause"></i>
+                        <span>Pause / Resume</span>
+                    </button>
+                    <button onclick="stopVoiceStudio()" class="px-4 py-3 rounded-xl font-medium text-sm text-slate-400 hover:text-white bg-slate-900 hover:bg-slate-800 border border-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-stop"></i>
+                        <span>Stop</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDIO 5: SMART EDITOR (SUMMARIZE / TRANSLATE / REWRITE)        -->
+        <!-- =============================================================== -->
+        <section id="panel-editor" class="studio-panel hidden space-y-6">
+            <div class="glass-card glow-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-amber-400">Studio 05 • Precision Refinement</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">Smart Editor & Translator</h2>
+                    </div>
+                </div>
+
+                <!-- Mode Switcher -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Transformation Mode</label>
+                        <select id="editor-mode" onchange="toggleEditorLangDropdown()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400">
+                            <option value="Executive Summary">Executive Summary (Key Takeaways)</option>
+                            <option value="Multi-Language Translator">Multi-Language Translator (10 Languages)</option>
+                            <option value="Tone Rewriter">Executive Tone Rewriter</option>
+                            <option value="Grammar Polish">Grammar, Clarity & Flow Polish</option>
+                        </select>
+                    </div>
+                    <div id="editor-lang-box" class="hidden">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Language</label>
+                        <select id="editor-target-lang" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-amber-400">
+                            <option value="Spanish">Spanish (Español)</option>
+                            <option value="French">French (Français)</option>
+                            <option value="German">German (Deutsch)</option>
+                            <option value="Japanese">Japanese (日本語)</option>
+                            <option value="Korean">Korean (한국어)</option>
+                            <option value="Mandarin Chinese">Mandarin Chinese (中文)</option>
+                            <option value="Bengali">Bengali (বাংলা)</option>
+                            <option value="Hindi">Hindi (हिन्दी)</option>
+                            <option value="Arabic">Arabic (العربية)</option>
+                            <option value="Portuguese">Portuguese (Português)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side Comparison Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+                    <div class="flex flex-col">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Source Input Text</label>
+                        <textarea id="editor-source-input" rows="7" placeholder="Paste rough notes, an article, or text to translate/polish..." class="flex-1 w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-amber-400 resize-none"></textarea>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="text-xs font-semibold text-amber-400">Transformed Output</label>
+                            <button onclick="copyFromHidden('editor-raw-output')" class="text-xs text-slate-300 hover:text-white flex items-center gap-1">
+                                <i class="fa-regular fa-copy"></i> Copy Result
+                            </button>
+                        </div>
+                        <div id="editor-rendered-output" class="flex-1 min-h-[185px] p-4 rounded-2xl bg-slate-950/90 border border-white/10 prose-studio text-sm overflow-y-auto">
+                            <span class="text-slate-500 italic">Your transformed text will appear here side-by-side...</span>
+                        </div>
+                        <textarea id="editor-raw-output" class="hidden"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="btn-run-editor" onclick="runSmartEditor()" class="px-6 py-3 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 shadow-lg shadow-amber-500/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Transform Now</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- STUDIO 6: VIDEO & REEL STORYBOARDER                             -->
+        <!-- =============================================================== -->
+        <section id="panel-video" class="studio-panel hidden space-y-6">
+            <div class="glass-card glow-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-sky-400">Studio 06 • Director Suite</span>
+                        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-0.5">Video & Reel Storyboarder</h2>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-white/10 self-start sm:self-auto">
+                        4-Scene Visual Frames + Camera + VO + Captions
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Video Topic or Hook Idea</label>
+                        <input type="text" id="video-topic-input" placeholder="e.g., How deep-sea fiber optic cables power the global AI internet..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Format & Duration</label>
+                        <select id="video-duration-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-sky-400">
+                            <option value="15s Short">15s Short (Fast Hook)</option>
+                            <option value="30s Reel" selected>30s Reel / TikTok</option>
+                            <option value="60s YouTube">60s YouTube Explainer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="btn-run-video" onclick="runVideoStoryboarder()" class="px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 shadow-lg shadow-sky-500/25 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-clapperboard"></i>
+                        <span>Generate 4-Scene Storyboard</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Storyboard Output Grid -->
+            <div id="video-result-container" class="hidden space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="font-display font-bold text-xl text-white">4-Scene Production Storyboard</h3>
+                    <div class="flex items-center gap-2">
+                        <button onclick="copyFromHidden('video-production-sheet')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i class="fa-regular fa-copy"></i> Copy Script
+                        </button>
+                        <button onclick="downloadFromHidden('video-production-sheet', 'loooooa-ai-storyboard.txt')" class="px-3.5 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-xs font-semibold text-sky-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-file-export"></i> Export Production Sheet
+                        </button>
+                    </div>
+                </div>
+
+                <div id="video-scenes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                <textarea id="video-production-sheet" class="hidden"></textarea>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 4. AUTHORITATIVE MULTI-COLUMN ENTERPRISE FOOTER                       -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-950 border-t border-white/10 mt-16">
+        <!-- Pre-Footer Gradient CTA Banner -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+            <div class="relative rounded-3xl overflow-hidden p-8 sm:p-10 bg-gradient-to-r from-indigo-950 via-slate-900 to-cyan-950 border border-white/15 shadow-2xl">
+                <div class="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-cyan-400 mb-2">
+                            <i class="fa-solid fa-sparkles"></i> Instant Browser Creation
+                        </span>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+                            Ready to build your next viral piece?
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-300 mt-1.5">
+                            Start creating free — no account required. Every generation runs directly in your browser with optional BYOK Gemini & OpenAI upgrades.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <button onclick="startNewCreation()" class="px-6 py-3.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 shadow-lg shadow-indigo-500/30 transition-all active:scale-95">
+                            Start Creating Free <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                        <button onclick="openApiModal()" class="px-5 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 transition-colors">
+                            Configure BYOK Keys
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5-Column Structured Footer Grid -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+
+                <!-- Column 1: Brand, Mission, GitHub Pages Badge & Socials (4 cols) -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-pink-500 p-[1.5px]">
+                            <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                                <i class="fa-solid fa-infinity text-cyan-400"></i>
+                            </div>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            loooooa <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-400">ai</span>
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        The unified client-side AI content creation studio empowering writers, designers, developers, and video creators to produce studio-grade assets without friction.
+                    </p>
+
+                    <!-- Open-Source GitHub Pages Deployment Badge -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-xs text-slate-300">
+                        <i class="fa-brands fa-github text-white text-sm"></i>
+                        <span>Single-File GitHub Pages Architecture</span>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex items-center gap-2.5 pt-1">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Twitter" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" aria-label="Discord" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                            <i class="fa-brands fa-discord"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: AI Studios (2 cols) -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">AI Studios</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button onclick="jumpToStudio('writer')" class="hover:text-cyan-400 transition-colors text-left">AI Writer & Copy</button></li>
+                        <li><button onclick="jumpToStudio('image')" class="hover:text-purple-400 transition-colors text-left">Image & Art Studio</button></li>
+                        <li><button onclick="jumpToStudio('code')" class="hover:text-emerald-400 transition-colors text-left">Code & Live Sandbox</button></li>
+                        <li><button onclick="jumpToStudio('voice')" class="hover:text-pink-400 transition-colors text-left">Voice & TTS Studio</button></li>
+                        <li><button onclick="jumpToStudio('editor')" class="hover:text-amber-400 transition-colors text-left">Smart Editor</button></li>
+                        <li><button onclick="jumpToStudio('video')" class="hover:text-sky-400 transition-colors text-left">Video Storyboarder</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Quick Prompts & Use Cases (2 cols) -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Quick Prompts</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button onclick="quickLaunchWorkflow('writer', { format: 'Blog Post', tone: 'Professional', prompt: 'Complete 2026 SEO Guide to Modern AI Content Workflows' })" class="hover:text-white transition-colors text-left">SEO Article</button></li>
+                        <li><button onclick="quickLaunchWorkflow('image', { style: 'Minimal Vector', ratio: '1:1', prompt: 'Geometric infinity prism tech startup logo mark on dark obsidian background, glowing cyan and indigo gradient' })" class="hover:text-white transition-colors text-left">Logo Concept</button></li>
+                        <li><button onclick="quickLaunchWorkflow('code', { lang: 'Tailwind UI', prompt: 'Create a modern SaaS hero landing page section with glassmorphism feature cards and CTA buttons' })" class="hover:text-white transition-colors text-left">Landing Page Code</button></li>
+                        <li><button onclick="quickLaunchWorkflow('voice', { script: 'Discover how loooooa ai turns a single sentence into studio-ready copy, visuals, code, and narration.' })" class="hover:text-white transition-colors text-left">Voiceover Script</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Resources & Privacy (2 cols) -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Resources</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><button onclick="openInfoModal('privacy')" class="hover:text-white transition-colors text-left">Zero-Backend Privacy</button></li>
+                        <li><button onclick="openInfoModal('byok')" class="hover:text-white transition-colors text-left">BYOK API Setup Guide</button></li>
+                        <li><button onclick="openInfoModal('shortcuts')" class="hover:text-white transition-colors text-left">Keyboard Shortcuts</button></li>
+                        <li><button onclick="clearAllLocalData()" class="text-rose-400/90 hover:text-rose-300 transition-colors text-left">Clear Local Data</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Updates & Operational Status (2 cols) -->
+                <div class="lg:col-span-2 space-y-3.5">
+                    <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">Studio Updates</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Get notified when new client-side AI engines and templates drop.
+                    </p>
+                    <form onsubmit="handleNewsletterSignup(event)" class="space-y-2">
+                        <input type="email" id="footer-newsletter-email" required placeholder="you@domain.com" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+                        <button type="submit" class="w-full py-2 px-3 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 text-xs font-semibold text-white transition-colors">
+                            Subscribe Free
+                        </button>
+                    </form>
+
+                    <!-- Live Operational Status Indicator -->
+                    <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-start gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse mt-1 shrink-0"></span>
+                        <span class="text-[11px] leading-snug text-emerald-300 font-medium">
+                            All 6 AI Engines Operational • 100% Client-Side
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Legal & Utility Bar -->
+        <div class="border-t border-white/10 bg-black/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+                    <span>&copy; <span id="copyright-year">2026</span> loooooa ai. All rights reserved.</span>
+                    <button onclick="openInfoModal('terms')" class="hover:text-slate-300 transition-colors">Privacy & Terms</button>
+                    <button onclick="openHistoryDrawer()" class="hover:text-slate-300 transition-colors">Local Storage Vault</button>
+                </div>
+
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors">
+                    <span>Back to Top</span>
+                    <i class="fa-solid fa-arrow-up text-[10px] text-cyan-400"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS & DRAWERS (HISTORY, BYOK API, INFO/PRIVACY/SHORTCUTS)          -->
+    <!-- ===================================================================== -->
+
+    <!-- Saved Creations History Drawer -->
+    <div id="history-drawer-backdrop" onclick="closeHistoryDrawer()" class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm hidden"></div>
+    <aside id="history-drawer" class="fixed top-0 right-0 z-[65] h-full w-full max-w-md bg-slate-950 border-l border-white/15 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+            <div>
+                <h3 class="font-display font-bold text-lg text-white">Saved Creations Vault</h3>
+                <p class="text-xs text-slate-400">Stored privately in your browser's localStorage</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="clearHistoryOnly()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-medium">Clear</button>
+                <button onclick="closeHistoryDrawer()" class="w-8 h-8 rounded-lg bg-slate-900 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="history-items-list" class="flex-1 overflow-y-auto py-4 space-y-3"></div>
+    </aside>
+
+    <!-- BYOK API Settings Modal -->
+    <div id="api-settings-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-slate-950 border border-white/15 p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <h3 class="font-display font-bold text-xl text-white">AI Engine & BYOK Settings</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Use Free Mode out-of-the-box or plug in your own API key.</p>
+                </div>
+                <button onclick="closeApiModal()" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Active AI Provider</label>
+                    <select id="api-provider-select" onchange="toggleApiKeyInput()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm focus:outline-none focus:border-cyan-400">
+                        <option value="free">Free Zero-Setup Mode (Built-in Client Engine)</option>
+                        <option value="gemini">Google Gemini Flash (BYOK)</option>
+                        <option value="openai">OpenAI GPT-4o Mini (BYOK)</option>
+                    </select>
+                </div>
+
+                <div id="api-key-field-wrapper" class="hidden">
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">API Key (Saved only in your browser)</label>
+                    <input type="password" id="api-key-input" placeholder="Paste your Gemini or OpenAI API key..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm font-mono focus:outline-none focus:border-cyan-400">
+                    <p class="text-[11px] text-slate-500 mt-1.5">
+                        <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> Zero-backend architecture: keys stay strictly in localStorage.
+                    </p>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2.5">
+                    <button onclick="closeApiModal()" class="px-4 py-2 rounded-xl text-sm text-slate-400 hover:text-white">Cancel</button>
+                    <button onclick="saveApiConfig()" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500">
+                        Apply Engine
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- General Resource / Privacy / BYOK Guide / Shortcuts Modal -->
+    <div id="info-modal" class="fixed inset-0 z-[65] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-lg rounded-3xl bg-slate-950 border border-white/15 p-6 sm:p-7 shadow-2xl">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+                <h3 id="info-modal-title" class="font-display font-bold text-xl text-white">Information</h3>
+                <button onclick="closeInfoModal()" class="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="info-modal-body" class="text-sm text-slate-300 space-y-3 leading-relaxed"></div>
+            <div class="mt-6 flex justify-end">
+                <button onclick="closeInfoModal()" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. MODULAR CLIENT-SIDE STUDIO ENGINE (VANILLA JS)                     -->
+    <!-- ===================================================================== -->
+    <script>
+        // Storage Keys
+        const KEY_API_CONFIG = 'loooooa_ai_v26_config';
+        const KEY_HISTORY_VAULT = 'loooooa_ai_v26_history';
+
+        // Application State
+        let apiConfig = { provider: 'free', apiKey: '' };
+        let historyVault = [];
+        let activeStudio = 'writer';
+        let currentImageDataOrUrl = '';
+        let currentCodeFileExt = 'html';
+
+        // Initialize on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('copyright-year').textContent = new Date().getFullYear();
+            loadSavedApiConfig();
+            loadHistoryVault();
+            initializeSystemVoices();
+            setupScrollProgress();
+            setupKeyboardShortcuts();
+        });
+
+        // ===================================================================
+        // HEADER SCROLL PROGRESS & MEGA-MENU CONTROLS
+        // ===================================================================
+        function setupScrollProgress() {
+            window.addEventListener('scroll', () => {
+                const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+                document.getElementById('scroll-progress-bar').style.width = scrolled + '%';
+            }, { passive: true });
+        }
+
+        function toggleMegaMenu(e) {
+            e.stopPropagation();
+            const panel = document.getElementById('mega-menu-panel');
+            const chevron = document.getElementById('mega-menu-chevron');
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                panel.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('mega-menu-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                document.getElementById('mega-menu-panel').classList.add('hidden');
+                document.getElementById('mega-menu-chevron').classList.remove('rotate-180');
+            }
+        });
+
+        function selectStudioAndCloseMenu(studioId) {
+            document.getElementById('mega-menu-panel').classList.add('hidden');
+            document.getElementById('mega-menu-chevron').classList.remove('rotate-180');
+            jumpToStudio(studioId);
+        }
+
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const overlay = document.getElementById('mobile-drawer-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function mobileSelectStudio(studioId) {
+            toggleMobileDrawer();
+            jumpToStudio(studioId);
+        }
+
+        // ===================================================================
+        // STUDIO NAVIGATION & 1-CLICK QUICK-START WORKFLOWS
+        // ===================================================================
+        function switchStudio(studioId) {
+            activeStudio = studioId;
+            document.querySelectorAll('.studio-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`panel-${studioId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.studio-tab').forEach(t => {
+                t.className = 'studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2.5 transition-all bg-slate-900/70 text-slate-400 hover:text-white border border-white/10';
+            });
+
+            const activeTab = document.getElementById(`tab-${studioId}`);
+            activeTab.className = 'studio-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-all bg-gradient-to-r from-cyan-500/20 to-indigo-500/20 text-white border border-cyan-500/40 shadow-lg shadow-cyan-500/10';
+        }
+
+        function jumpToStudio(studioId) {
+            switchStudio(studioId);
+            document.getElementById('studio-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function startNewCreation() {
+            jumpToStudio(activeStudio);
+            const focusMap = {
+                writer: 'writer-prompt',
+                image: 'image-prompt',
+                code: 'code-prompt',
+                voice: 'voice-script-input',
+                editor: 'editor-source-input',
+                video: 'video-topic-input'
+            };
+            const el = document.getElementById(focusMap[activeStudio]);
+            if (el) {
+                el.value = '';
+                el.focus();
+            }
+            showToast('Ready for a fresh creation!', 'cyan');
+        }
+
+        function quickLaunchWorkflow(studioId, config) {
+            jumpToStudio(studioId);
+            if (studioId === 'writer') {
+                if (config.format) document.getElementById('writer-format').value = config.format;
+                if (config.tone) document.getElementById('writer-tone').value = config.tone;
+                document.getElementById('writer-prompt').value = config.prompt;
+                runWriterStudio();
+            } else if (studioId === 'image') {
+                if (config.style) document.getElementById('image-style').value = config.style;
+                if (config.ratio) document.getElementById('image-ratio').value = config.ratio;
+                document.getElementById('image-prompt').value = config.prompt;
+                runImageStudio();
+            } else if (studioId === 'code') {
+                if (config.lang) document.getElementById('code-language').value = config.lang;
+                document.getElementById('code-prompt').value = config.prompt;
+                runCodeStudio();
+            } else if (studioId === 'voice') {
+                document.getElementById('voice-script-input').value = config.script;
+                playVoiceStudio();
+            } else if (studioId === 'video') {
+                if (config.duration) document.getElementById('video-duration-select').value = config.duration;
+                document.getElementById('video-topic-input').value = config.topic;
+                runVideoStoryboarder();
+            }
+        }
+
+        // ===================================================================
+        // UNIFIED CLIENT-SIDE AI ENGINE (FREE MODE + GEMINI + OPENAI)
+        // ===================================================================
+        async function executeAIGeneration(systemInstruction, userPrompt, fallbackType = 'text') {
+            // 1. Google Gemini BYOK
+            if (apiConfig.provider === 'gemini' && apiConfig.apiKey) {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiConfig.apiKey)}`;
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: systemInstruction }] },
+                        contents: [{ parts: [{ text: userPrompt }] }]
+                    })
+                });
+                if (!res.ok) throw new Error('Gemini API request failed. Verify your key in API Mode.');
+                const json = await res.json();
+                const out = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (out) return out;
+            }
+
+            // 2. OpenAI BYOK
+            if (apiConfig.provider === 'openai' && apiConfig.apiKey) {
+                const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiConfig.apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-4o-mini',
+                        messages: [
+                            { role: 'system', content: systemInstruction },
+                            { role: 'user', content: userPrompt }
+                        ]
+                    })
+                });
+                if (!res.ok) throw new Error('OpenAI API request failed. Verify your key in API Mode.');
+                const json = await res.json();
+                const out = json?.choices?.[0]?.message?.content;
+                if (out) return out;
+            }
+
+            // 3. Free Zero-Setup Mode (Pollinations Text Endpoint + Intelligent Local Fallback)
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 16000);
+                const res = await fetch('https://text.pollinations.ai/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        messages: [
+                            { role: 'system', content: systemInstruction },
+                            { role: 'user', content: userPrompt }
+                        ],
+                        model: 'openai',
+                        seed: Math.floor(Math.random() * 100000)
+                    })
+                });
+                clearTimeout(timer);
+                if (res.ok) {
+                    const txt = await res.text();
+                    if (txt && txt.trim().length > 0) return txt.trim();
+                }
+            } catch (err) {
+                console.warn('Using resilient client-side synthesizer:', err);
+            }
+
+            return generateResilientLocalResponse(fallbackType, userPrompt);
+        }
+
+        function generateResilientLocalResponse(type, prompt) {
+            if (type === 'code') {
+                return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>loooooa ai Live Sandbox<\/title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+<\/head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6 font-sans">
+  <div class="max-w-md w-full bg-slate-900/90 border border-cyan-500/30 rounded-3xl p-7 shadow-2xl text-center space-y-5">
+    <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">loooooa ai • Focus Timer<\/span>
+    <h1 class="text-xl font-bold tracking-tight">${escapeHTML(prompt.slice(0, 65))}<\/h1>
+    <div id="timer" class="text-5xl font-mono font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">25:00<\/div>
+    <div class="flex justify-center gap-3">
+      <button onclick="startTimer()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">Start<\/button>
+      <button onclick="pauseTimer()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm">Pause<\/button>
+      <button onclick="resetTimer()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm">Reset<\/button>
+    <\/div>
+  <\/div>
+  <script>
+    let sec = 1500, iv = null;
+    const render = () => {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = m + ':' + s;
+    };
+    function startTimer() { if (!iv) iv = setInterval(() => { if (sec > 0) { sec--; render(); } }, 1000); }
+    function pauseTimer() { clearInterval(iv); iv = null; }
+    function resetTimer() { pauseTimer(); sec = 1500; render(); }
+  <\/script>
+<\/body>
+<\/html>`;
+            }
+
+            return `## ${prompt.slice(0, 75)}\n\n### 1. Why This Matters Right Now\nModern creators and teams demand speed without sacrificing craft. Focusing on **${prompt.slice(0, 60)}** unlocks immediate clarity, higher audience retention, and repeatable creative momentum.\n\n### 2. Core Actionable Pillars\n- **Lead with a Magnetic Hook:** Open with a bold, unmistakable promise in the first 3 seconds.\n- **Deliver High-Signal Value:** Replace fluff with concrete frameworks, crisp visuals, and direct takeaways.\n- **End with an Effortless Next Step:** Guide your reader or viewer to act immediately.\n\n> *"Great creative systems remove friction between an idea and its finished form."*\n\n### 3. Ready-to-Publish Summary\nStart small, iterate rapidly, and let **loooooa ai** handle the heavy lifting across copy, visuals, and code.`;
+        }
+
+        // Streaming-Style Typewriter Reveal
+        function streamMarkdownToElement(rawMarkdown, targetEl, statsEl = null) {
+            const words = rawMarkdown.split(' ');
+            let index = 0;
+            let currentText = '';
+            targetEl.innerHTML = '';
+
+            const step = Math.max(2, Math.ceil(words.length / 45));
+            const interval = setInterval(() => {
+                currentText += (index === 0 ? '' : ' ') + words.slice(index, index + step).join(' ');
+                index += step;
+                targetEl.innerHTML = marked.parse(currentText);
+
+                if (statsEl) {
+                    const wCount = currentText.trim().split(/\s+/).filter(Boolean).length;
+                    statsEl.textContent = `${wCount} words • ${currentText.length} chars`;
+                }
+
+                if (index >= words.length) {
+                    clearInterval(interval);
+                    targetEl.innerHTML = marked.parse(rawMarkdown);
+                    if (statsEl) {
+                        const finalWords = rawMarkdown.trim().split(/\s+/).filter(Boolean).length;
+                        statsEl.textContent = `${finalWords} words • ${rawMarkdown.length} chars`;
+                    }
+                }
+            }, 25);
+        }
+
+        // ===================================================================
+        // STUDIO 1: AI WRITER & COPYWRITER LOGIC
+ 
